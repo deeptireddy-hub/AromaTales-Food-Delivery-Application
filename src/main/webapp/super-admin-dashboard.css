@@ -1,0 +1,674 @@
+
+/* =================================
+   GLOBAL STYLES
+================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'DM Sans', sans-serif;
+    background-color: #FAF7F0;
+    color: #49382C;
+    overflow-x: hidden;
+}
+
+/* =================================
+   BOTANICAL BACKGROUND
+================================= */
+
+.botanical-layer {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: -1;
+}
+
+.botanical-leaf {
+    position: absolute;
+    color: rgba(138, 95, 65, 0.08);
+    font-size: 35px;
+    animation: leafFloat 9s ease-in-out infinite;
+}
+
+.leaf-1 { top: 15%; left: 4%; }
+.leaf-2 { top: 40%; right: 5%; animation-delay: 1s; }
+.leaf-3 { top: 70%; left: 8%; animation-delay: 2s; }
+.leaf-4 { top: 85%; right: 12%; animation-delay: 3s; }
+.leaf-5 { top: 25%; right: 25%; animation-delay: 4s; }
+.leaf-6 { top: 60%; left: 45%; animation-delay: 5s; }
+
+@keyframes leafFloat {
+    0%, 100% {
+        transform: translateY(0) rotate(0deg);
+    }
+    50% {
+        transform: translateY(-18px) rotate(15deg);
+    }
+}
+
+/* =================================
+   NAVIGATION BAR
+================================= */
+
+.navbar {
+    width: 100%;
+    min-height: 85px;
+    padding: 0 8%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background-color: #FFFDF8;
+    box-shadow: 0 3px 15px rgba(80, 55, 35, 0.06);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.logo {
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-family: 'Playfair Display', serif;
+    font-size: 27px;
+    font-weight: 700;
+    color: #8A5F41;
+}
+
+.logo i {
+    color: #A77F60;
+    font-size: 25px;
+}
+
+.logo-highlight {
+    color: #A77F60;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 35px;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: #59483B;
+    font-size: 15px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+    color: #A77F60;
+}
+
+/* =================================
+   WELCOME SECTION
+================================= */
+
+.welcome-section {
+    min-height: 340px;
+    padding: 65px 10%;
+    background: linear-gradient(
+        110deg,
+        #E9D4B9,
+        #F3E4C9,
+        #E4E8C8
+    );
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    overflow: hidden;
+}
+
+.welcome-content {
+    max-width: 650px;
+}
+
+.section-subtitle {
+    color: #8A5F41;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    margin-bottom: 15px;
+}
+
+.welcome-section h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 48px;
+    line-height: 1.2;
+    color: #49382C;
+}
+
+.welcome-section h1 span {
+    color: #A77F60;
+}
+
+.welcome-description {
+    margin-top: 18px;
+    max-width: 520px;
+    line-height: 1.8;
+    font-size: 15px;
+    color: #715D4D;
+}
+
+.primary-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 25px;
+    padding: 14px 25px;
+    background-color: #8A5F41;
+    color: white;
+    text-decoration: none;
+    border-radius: 30px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.primary-btn:hover {
+    background-color: #6D4831;
+    transform: translateY(-3px);
+}
+
+/* Welcome Illustration */
+
+.welcome-visual {
+    position: relative;
+    width: 280px;
+    height: 230px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.welcome-icon {
+    width: 175px;
+    height: 175px;
+    border-radius: 50%;
+    background: #FFFDF8;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #8A5F41;
+    font-size: 75px;
+    box-shadow: 0 18px 40px rgba(73, 56, 44, 0.13);
+    z-index: 2;
+}
+
+.welcome-decoration {
+    position: absolute;
+    border-radius: 50%;
+    border: 2px solid rgba(138, 95, 65, 0.25);
+}
+
+.decoration-one {
+    width: 215px;
+    height: 215px;
+}
+
+.decoration-two {
+    width: 255px;
+    height: 255px;
+}
+
+/* =================================
+   COMMON SECTION HEADING
+================================= */
+
+.dashboard-section,
+.management-section {
+    padding: 65px 8%;
+}
+
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 35px;
+}
+
+.section-heading h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 34px;
+    color: #49382C;
+}
+
+.section-description {
+    margin-top: 10px;
+    color: #806D5D;
+    font-size: 14px;
+}
+
+.overview-label {
+    font-size: 13px;
+    color: #8A5F41;
+    font-weight: 600;
+}
+
+/* =================================
+   STATISTICS CARDS
+================================= */
+
+.stats-container {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 22px;
+}
+
+.stat-card {
+    background-color: #FFFDF8;
+    border-radius: 16px;
+    padding: 25px 20px;
+    display: flex;
+    align-items: center;
+    gap: 17px;
+    box-shadow: 0 5px 18px rgba(80, 55, 35, 0.07);
+    transition: 0.3s ease;
+}
+
+.stat-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 28px rgba(80, 55, 35, 0.13);
+}
+
+.stat-icon {
+    width: 55px;
+    height: 55px;
+    flex-shrink: 0;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    color: #8A5F41;
+    background: #F3E4C9;
+}
+
+.users-icon { background: #F3E4C9; }
+.restaurant-icon { background: #E4E8C8; }
+.orders-icon { background: #F5E9D9; }
+.delivery-icon { background: #E9EED8; }
+
+.stat-info p {
+    color: #806D5D;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.stat-info h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 29px;
+    color: #49382C;
+    margin: 5px 0;
+}
+
+.stat-info span {
+    color: #A77F60;
+    font-size: 11px;
+}
+
+/* =================================
+   MANAGEMENT SECTION
+================================= */
+
+.management-section {
+    padding-top: 20px;
+    padding-bottom: 80px;
+}
+
+.management-container {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 25px;
+}
+
+.management-card {
+    background-color: #FFFDF8;
+    border-radius: 16px;
+    padding: 28px 24px;
+    box-shadow: 0 5px 18px rgba(80, 55, 35, 0.07);
+    transition: 0.35s ease;
+    border: 1px solid #F0E7DA;
+}
+
+.management-card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 12px 28px rgba(80, 55, 35, 0.14);
+}
+
+.management-icon {
+    width: 55px;
+    height: 55px;
+    background: #F3E4C9;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #8A5F41;
+    font-size: 22px;
+    margin-bottom: 20px;
+}
+
+.management-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 19px;
+    color: #49382C;
+    margin-bottom: 10px;
+}
+
+.management-card p {
+    color: #806D5D;
+    font-size: 13px;
+    line-height: 1.7;
+    min-height: 66px;
+}
+
+.management-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    margin-top: 20px;
+    color: #8A5F41;
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.management-link:hover {
+    color: #A77F60;
+    gap: 14px;
+}
+
+/* =================================
+   FOOTER
+================================= */
+
+.footer {
+    background-color: #49382C;
+    color: #F3E4C9;
+    text-align: center;
+    padding: 35px 20px;
+}
+
+.footer h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 26px;
+}
+
+.footer p {
+    margin-top: 8px;
+    font-size: 13px;
+}
+
+.copyright {
+    opacity: 0.7;
+    margin-top: 20px !important;
+}
+
+/* =================================
+   RESPONSIVE DESIGN
+================================= */
+
+@media (max-width: 1100px) {
+    .stats-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .management-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 750px) {
+    .navbar {
+        flex-direction: column;
+        padding: 18px 5%;
+        gap: 18px;
+    }
+
+    .nav-links {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 18px;
+    }
+
+    .welcome-section {
+        padding: 50px 7%;
+    }
+
+    .welcome-section h1 {
+        font-size: 37px;
+    }
+
+    .welcome-visual {
+        display: none;
+    }
+
+    .section-heading {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 15px;
+    }
+
+    .dashboard-section,
+    .management-section {
+        padding: 45px 6%;
+    }
+}
+
+@media (max-width: 550px) {
+    .stats-container,
+    .management-container {
+        grid-template-columns: 1fr;
+    }
+
+    .welcome-section {
+        min-height: 300px;
+    }
+
+    .welcome-section h1 {
+        font-size: 34px;
+    }
+
+    .section-heading h2 {
+        font-size: 29px;
+    }
+
+    .stat-card {
+        padding: 22px;
+    }
+}
+
+/* Orders Analytics */
+
+.analytics-section {
+    margin-top: 0;
+    padding-top: 20px;
+}
+
+.analytics-card {
+    background: #fffdf9;
+    padding: 28px;
+    border-radius: 18px;
+    border: 1px solid rgba(138, 95, 65, 0.12);
+    box-shadow: 0 8px 25px rgba(73, 56, 44, 0.06);
+}
+
+.analytics-header h3 {
+    color: #49382C;
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    margin-bottom: 6px;
+}
+
+.analytics-header p {
+    color: #82786F;
+    font-size: 14px;
+}
+
+.chart-container {
+    position: relative;
+    width: 100%;
+    height: 350px;
+    margin-top: 20px;
+}
+
+.chart-note {
+    color: #82786F;
+    font-size: 13px;
+    margin-top: 18px;
+}
+
+.chart-note i {
+    color: #8A5F41;
+    margin-right: 5px;
+}
+
+/* Orders Analytics Filters */
+.analytics-filters {
+    display: flex;
+    align-items: end;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin: 25px 0;
+    padding: 20px;
+    background: #FAF7F0;
+    border: 1px solid rgba(138, 95, 65, 0.15);
+    border-radius: 14px;
+}
+
+.filter-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.filter-group label {
+    color: #49382C;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.filter-group input,
+.filter-group select {
+    min-width: 170px;
+    padding: 11px 12px;
+    border: 1px solid #D8C6B5;
+    border-radius: 8px;
+    background: #fff;
+    color: #49382C;
+    font-family: "DM Sans", sans-serif;
+    font-size: 14px;
+    outline: none;
+}
+
+.filter-group input:focus,
+.filter-group select:focus {
+    border-color: #8A5F41;
+    box-shadow: 0 0 0 3px rgba(138, 95, 65, 0.10);
+}
+
+.filter-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.filter-btn,
+.reset-filter-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 12px 17px;
+    border: none;
+    border-radius: 8px;
+    background: #8A5F41;
+    color: #fff;
+    font-family: "DM Sans", sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.filter-btn:hover {
+    background: #70482F;
+}
+
+.reset-filter-btn {
+    background: #E9DDCF;
+    color: #49382C;
+}
+
+.reset-filter-btn:hover {
+    background: #DCC9B5;
+}
+
+.filter-error {
+    margin: 12px 0;
+    padding: 12px;
+    border-radius: 8px;
+    background: #FFF0E8;
+    color: #9B3D25;
+    font-size: 14px;
+}
+
+@media (max-width: 700px) {
+    .analytics-filters {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .filter-group input,
+    .filter-group select {
+        width: 100%;
+        box-sizing: border-box;
+    }
+
+    .filter-actions {
+        flex-wrap: wrap;
+    }
+}
+/* Revenue section */
+.revenue-section {
+    margin-top: 0;
+    padding-top: 20px;
+    padding-bottom: 40px;
+}
+
+.revenue-stat-card {
+    max-width: 420px;
+}
+
+.revenue-icon {
+    background: #e8edcf;
+    color: #65713d;
+}
+
+.revenue-chart-card {
+    margin-top: 25px;
+}
+
+.revenue-info-card {
+    display: flex;
+    align-items: flex-start;
+    gap: 18px;
+    padding: 24px;
+    margin-top: 25px;
+    background: #f3e4c9;
+    border-radius: 16px;
+}

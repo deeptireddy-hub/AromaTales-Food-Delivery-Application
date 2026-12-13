@@ -1,0 +1,361 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'DM Sans', sans-serif;
+    background: #FAF7F0;
+    color: #49382C;
+    min-height: 100vh;
+}
+
+/* Navbar */
+.navbar {
+    height: 82px;
+    padding: 0 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(250, 247, 240, 0.94);
+    border-bottom: 1px solid rgba(138, 95, 65, 0.15);
+    position: relative;
+    z-index: 5;
+}
+
+.logo {
+    text-decoration: none;
+    color: #8A5F41;
+    font-family: 'Playfair Display', serif;
+    font-size: 27px;
+    font-weight: 700;
+}
+
+.logo i {
+    margin-right: 8px;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 32px;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: #49382C;
+    font-size: 14px;
+    font-weight: 600;
+    transition: color 0.3s ease;
+}
+
+.nav-links a:hover {
+    color: #8A5F41;
+}
+
+/* Main Container */
+.details-container {
+    width: 90%;
+    max-width: 900px;
+    margin: 45px auto 70px;
+    position: relative;
+    z-index: 1;
+}
+
+/* Heading */
+.page-heading {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.heading-icon {
+    width: 58px;
+    height: 58px;
+    border-radius: 50%;
+    background: #F3E4C9;
+    color: #8A5F41;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 23px;
+    margin-bottom: 12px;
+}
+
+.page-heading h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 36px;
+    color: #49382C;
+    margin-bottom: 8px;
+}
+
+.page-heading p {
+    color: #8A7564;
+    font-size: 14px;
+}
+
+/* Cards */
+.details-card {
+    background: rgba(255, 255, 255, 0.88);
+    border: 1px solid rgba(138, 95, 65, 0.14);
+    border-radius: 17px;
+    padding: 27px 30px;
+    margin-bottom: 22px;
+    box-shadow: 0 7px 25px rgba(73, 56, 44, 0.055);
+}
+
+.card-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding-bottom: 19px;
+    margin-bottom: 20px;
+    border-bottom: 1px solid #EFE7DC;
+}
+
+.card-heading h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    color: #65472F;
+}
+
+.payment-icon {
+    color: #8A5F41;
+    font-size: 21px;
+}
+
+.status-badge,
+.item-count {
+    background: #F3E4C9;
+    color: #795333;
+    padding: 7px 13px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: capitalize;
+}
+
+/* Information Grid */
+.info-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+}
+
+.info-item {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    min-width: 0;
+}
+
+.info-item span {
+    color: #988575;
+    font-size: 12px;
+}
+
+.info-item strong {
+    color: #49382C;
+    font-size: 14px;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+.transaction-id {
+    word-break: break-all;
+}
+
+/* Ordered Items */
+.ordered-items {
+    display: flex;
+    flex-direction: column;
+}
+
+.ordered-item {
+    display: flex;
+    align-items: center;
+    gap: 17px;
+    padding: 15px 0;
+    border-bottom: 1px solid #F0E9DF;
+}
+
+.ordered-item:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+.item-image {
+    width: 76px;
+    height: 76px;
+    border-radius: 12px;
+    object-fit: cover;
+    background: #F3E4C9;
+}
+
+.item-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.item-info h3 {
+    color: #49382C;
+    font-size: 15px;
+    font-weight: 700;
+    margin-bottom: 7px;
+}
+
+.item-info p {
+    color: #998575;
+    font-size: 13px;
+}
+
+.item-total {
+    color: #795333;
+    font-size: 15px;
+    white-space: nowrap;
+}
+
+.empty-message {
+    text-align: center;
+    color: #998575;
+    font-size: 14px;
+    padding: 15px 0;
+}
+
+/* Bill Summary */
+.bill-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 16px;
+    color: #817060;
+    font-size: 14px;
+}
+
+.bill-row span:last-child {
+    color: #49382C;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.discount-row span:last-child {
+    color: #64834A;
+}
+
+.bill-total {
+    border-top: 1px dashed #D9C9B5;
+    margin-top: 20px;
+    padding-top: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+}
+
+.bill-total span {
+    font-size: 16px;
+    font-weight: 700;
+    color: #49382C;
+}
+
+.bill-total strong {
+    font-size: 22px;
+    color: #8A5F41;
+    white-space: nowrap;
+}
+
+/* Back Button */
+.back-button-container {
+    text-align: center;
+    margin-top: 35px;
+}
+
+.back-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 13px 23px;
+    background: #8A5F41;
+    color: #fff;
+    text-decoration: none;
+    border-radius: 9px;
+    font-size: 14px;
+    font-weight: 600;
+    transition: background 0.3s ease, transform 0.3s ease;
+}
+
+.back-button:hover {
+    background: #70492F;
+    transform: translateY(-2px);
+}
+
+/* Footer */
+footer {
+    text-align: center;
+    padding: 22px;
+    background: rgba(243, 228, 201, 0.55);
+    color: #806B58;
+    font-size: 13px;
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+
+    .navbar {
+        padding: 0 5%;
+        height: 72px;
+    }
+
+    .logo {
+        font-size: 21px;
+    }
+
+    .nav-links {
+        gap: 14px;
+    }
+
+    .nav-links a {
+        font-size: 12px;
+    }
+
+    .details-container {
+        width: 92%;
+        margin-top: 30px;
+    }
+
+    .page-heading h1 {
+        font-size: 29px;
+    }
+
+    .details-card {
+        padding: 21px 18px;
+    }
+
+    .card-heading h2 {
+        font-size: 19px;
+    }
+
+    .info-grid {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+
+    .item-image {
+        width: 62px;
+        height: 62px;
+    }
+
+    .ordered-item {
+        gap: 11px;
+    }
+
+    .item-info h3 {
+        font-size: 13px;
+    }
+
+    .item-total {
+        font-size: 13px;
+    }
+}

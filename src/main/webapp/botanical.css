@@ -1,0 +1,208 @@
+
+/* =========================================
+   AROMATALES - BOTANICAL ANIMATION
+========================================= */
+
+.botanical-layer {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.botanical-glow {
+    position: absolute;
+    width: 320px;
+    height: 320px;
+    border-radius: 50%;
+    filter: blur(85px);
+    pointer-events: none;
+}
+
+.glow-left {
+    top: 8%;
+    left: -120px;
+    background: rgba(204, 214, 127, 0.25);
+}
+
+.glow-right {
+    bottom: 5%;
+    right: -120px;
+    background: rgba(167, 127, 96, 0.20);
+}
+
+/* FALLING LEAVES */
+
+.botanical-leaf {
+    position: absolute;
+    top: -80px;
+    opacity: 0;
+    animation: botanicalFall linear infinite;
+    filter: drop-shadow(1px 3px 3px rgba(73, 56, 44, 0.15));
+}
+
+/* Brown shades */
+
+.leaf-1, .leaf-5, .leaf-9 {
+    color: #8A5F41;
+}
+
+/* Light brown shades */
+
+.leaf-2, .leaf-6, .leaf-10 {
+    color: #A77F60;
+}
+
+/* Sage green shades */
+
+.leaf-3, .leaf-7, .leaf-11 {
+    color: #A7B56A;
+}
+
+/* Olive green shades */
+
+.leaf-4, .leaf-8, .leaf-12 {
+    color: #CCD67F;
+}
+
+/* Different positions, sizes and speeds */
+
+.leaf-1 {
+    left: 3%;
+    font-size: 30px;
+    animation-duration: 12s;
+    animation-delay: 0s;
+}
+
+.leaf-2 {
+    left: 12%;
+    font-size: 23px;
+    animation-duration: 15s;
+    animation-delay: 3s;
+}
+
+.leaf-3 {
+    left: 22%;
+    font-size: 34px;
+    animation-duration: 13s;
+    animation-delay: 5s;
+}
+
+.leaf-4 {
+    left: 32%;
+    font-size: 21px;
+    animation-duration: 16s;
+    animation-delay: 1s;
+}
+
+.leaf-5 {
+    left: 43%;
+    font-size: 29px;
+    animation-duration: 14s;
+    animation-delay: 7s;
+}
+
+.leaf-6 {
+    left: 53%;
+    font-size: 24px;
+    animation-duration: 12s;
+    animation-delay: 2s;
+}
+
+.leaf-7 {
+    left: 63%;
+    font-size: 35px;
+    animation-duration: 15s;
+    animation-delay: 4s;
+}
+
+.leaf-8 {
+    left: 72%;
+    font-size: 22px;
+    animation-duration: 13s;
+    animation-delay: 8s;
+}
+
+.leaf-9 {
+    left: 81%;
+    font-size: 31px;
+    animation-duration: 16s;
+    animation-delay: 2s;
+}
+
+.leaf-10 {
+    left: 90%;
+    font-size: 25px;
+    animation-duration: 14s;
+    animation-delay: 6s;
+}
+
+.leaf-11 {
+    left: 96%;
+    font-size: 32px;
+    animation-duration: 12s;
+    animation-delay: 9s;
+}
+
+.leaf-12 {
+    left: 38%;
+    font-size: 19px;
+    animation-duration: 17s;
+    animation-delay: 10s;
+}
+
+/* Natural falling movement */
+
+@keyframes botanicalFall {
+
+    0% {
+        transform: translate3d(0, -5vh, 0) rotate(0deg);
+        opacity: 0;
+    }
+
+    10% {
+        opacity: 0.85;
+    }
+
+    30% {
+        transform: translate3d(45px, 30vh, 0) rotate(110deg);
+        opacity: 0.9;
+    }
+
+    55% {
+        transform: translate3d(-35px, 58vh, 0) rotate(230deg);
+        opacity: 0.75;
+    }
+
+    80% {
+        transform: translate3d(40px, 85vh, 0) rotate(310deg);
+        opacity: 0.8;
+    }
+
+    100% {
+        transform: translate3d(-20px, 115vh, 0) rotate(420deg);
+        opacity: 0;
+    }
+}
+
+/* Content stays above leaves */
+
+body {
+    position: relative;
+    isolation: isolate;
+}
+
+body > *:not(.botanical-layer) {
+    position: relative;
+    z-index: 1;
+}
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+    .botanical-leaf {
+        animation: none;
+        display: none;
+    }
+}

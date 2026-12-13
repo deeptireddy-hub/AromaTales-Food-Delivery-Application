@@ -1,0 +1,648 @@
+
+/* =========================================
+   AROMATALES - ANIMATED SPLASH SCREEN
+========================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'DM Sans', sans-serif;
+    overflow: hidden;
+}
+
+.splash-screen {
+    min-height: 100vh;
+    width: 100%;
+    position: relative;
+    overflow: hidden;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    background:
+        radial-gradient(
+            ellipse at 50% 45%,
+            #fffdf8 0%,
+            #FAF7F0 48%,
+            #F3E4C9 100%
+        );
+
+    animation: screenReveal 1.5s ease forwards;
+}
+
+
+/* =========================================
+   BACKGROUND DECORATION
+========================================= */
+
+.background-glow {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(80px);
+    pointer-events: none;
+}
+
+.glow-one {
+    width: 300px;
+    height: 300px;
+    background: rgba(204, 214, 127, 0.19);
+    top: 10%;
+    left: 8%;
+}
+
+.glow-two {
+    width: 350px;
+    height: 350px;
+    background: rgba(167, 127, 96, 0.12);
+    bottom: 5%;
+    right: 8%;
+}
+
+
+/* =========================================
+   FALLING LEAVES
+========================================= */
+
+.falling-leaves {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.leaf {
+    position: absolute;
+    top: -100px;
+
+    color: #A77F60;
+    opacity: 0;
+
+    animation: fallingLeaf linear infinite;
+}
+
+.leaf:nth-child(even) {
+    color: #CCD67F;
+}
+
+.leaf-1 {
+    left: 5%;
+    font-size: 28px;
+    animation-duration: 9s;
+    animation-delay: 0s;
+}
+
+.leaf-2 {
+    left: 18%;
+    font-size: 20px;
+    animation-duration: 11s;
+    animation-delay: 1s;
+}
+
+.leaf-3 {
+    left: 30%;
+    font-size: 32px;
+    animation-duration: 10s;
+    animation-delay: 2s;
+}
+
+.leaf-4 {
+    left: 42%;
+    font-size: 18px;
+    animation-duration: 12s;
+    animation-delay: 0.5s;
+}
+
+.leaf-5 {
+    left: 55%;
+    font-size: 25px;
+    animation-duration: 9s;
+    animation-delay: 2.5s;
+}
+
+.leaf-6 {
+    left: 68%;
+    font-size: 30px;
+    animation-duration: 11s;
+    animation-delay: 1.5s;
+}
+
+.leaf-7 {
+    left: 78%;
+    font-size: 21px;
+    animation-duration: 10s;
+    animation-delay: 3s;
+}
+
+.leaf-8 {
+    left: 90%;
+    font-size: 27px;
+    animation-duration: 12s;
+    animation-delay: 0.8s;
+}
+
+.leaf-9 {
+    left: 25%;
+    font-size: 16px;
+    animation-duration: 13s;
+    animation-delay: 4s;
+}
+
+.leaf-10 {
+    left: 85%;
+    font-size: 19px;
+    animation-duration: 11s;
+    animation-delay: 4.5s;
+}
+
+@keyframes fallingLeaf {
+
+    0% {
+        transform: translate(0, -10vh) rotate(0deg);
+        opacity: 0;
+    }
+
+    10% {
+        opacity: 0.8;
+    }
+
+    50% {
+        transform: translate(60px, 50vh) rotate(180deg);
+        opacity: 0.7;
+    }
+
+    100% {
+        transform: translate(-40px, 110vh) rotate(360deg);
+        opacity: 0;
+    }
+
+}
+
+
+/* =========================================
+   BRAND CONTENT
+========================================= */
+
+.brand-content {
+    position: relative;
+    z-index: 5;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    text-align: center;
+
+    animation: brandReveal 2s ease 0.5s both;
+}
+
+
+/* =========================================
+   LOGO
+========================================= */
+
+.brand-logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+}
+
+.logo-leaf {
+    width: 65px;
+    height: 65px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    color: #8A5F41;
+    font-size: 48px;
+
+    animation: leafEntrance 1.8s ease both;
+}
+
+.brand-logo h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(40px, 6vw, 68px);
+    font-weight: 700;
+    letter-spacing: -2px;
+
+    color: #8A5F41;
+
+    animation: textReveal 1.8s ease 0.6s both;
+}
+
+.brand-logo h1 span {
+    color: #A77F60;
+}
+
+
+/* =========================================
+   TAGLINE
+========================================= */
+
+.tagline {
+    margin-top: 18px;
+
+    font-family: 'Playfair Display', serif;
+    font-size: 19px;
+    font-style: italic;
+
+    color: #A77F60;
+    letter-spacing: 0.5px;
+
+    animation: taglineReveal 1.5s ease 1.4s both;
+}
+
+
+/* =========================================
+   DIVIDER
+========================================= */
+
+.brand-divider {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+
+    margin-top: 28px;
+
+    animation: taglineReveal 1.5s ease 1.7s both;
+}
+
+.brand-divider span {
+    width: 55px;
+    height: 1px;
+    background: #C6A78C;
+}
+
+.brand-divider i {
+    color: #A77F60;
+    font-size: 13px;
+}
+
+
+/* =========================================
+   INTERACTIVE LEAF
+========================================= */
+
+.aroma-interaction {
+    position: relative;
+    margin-top: 45px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.touch-text {
+    font-size: 12px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+
+    color: #8A5F41;
+    margin-bottom: 18px;
+}
+
+.aroma-checkbox {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+}
+
+.touch-leaf {
+    width: 65px;
+    height: 65px;
+
+    border: 1px solid rgba(138, 95, 65, 0.25);
+    border-radius: 50%;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: rgba(255, 255, 255, 0.45);
+
+    color: #A77F60;
+    font-size: 28px;
+
+    cursor: pointer;
+
+    transition: 0.4s ease;
+
+    animation: leafPulse 3s ease-in-out infinite;
+}
+
+.touch-leaf:hover {
+    transform: scale(1.12) rotate(-12deg);
+    background: #CCD67F;
+    color: #49382C;
+}
+
+.aroma-checkbox:focus-visible + .touch-leaf {
+    outline: 3px solid #8A5F41;
+    outline-offset: 5px;
+}
+
+
+/* =========================================
+   AROMA WAVES
+========================================= */
+
+.aroma-cloud {
+    position: absolute;
+    bottom: 65px;
+
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    gap: 13px;
+
+    pointer-events: none;
+}
+
+.smell-wave {
+    width: 18px;
+    height: 60px;
+
+    border-left: 2px solid rgba(138, 95, 65, 0.65);
+    border-radius: 50%;
+
+    opacity: 0;
+
+    transform: translateY(20px);
+}
+
+.wave-one {
+    height: 48px;
+}
+
+.wave-two {
+    height: 72px;
+}
+
+.wave-three {
+    height: 55px;
+}
+
+.wave-four {
+    height: 68px;
+}
+
+.wave-five {
+    height: 45px;
+}
+
+
+/* Aroma appears on leaf touch */
+
+.aroma-checkbox:checked ~ .aroma-cloud .smell-wave {
+    animation: aromaRise 2.5s ease-in-out infinite;
+}
+
+.aroma-checkbox:checked ~ .aroma-cloud .wave-two {
+    animation-delay: 0.3s;
+}
+
+.aroma-checkbox:checked ~ .aroma-cloud .wave-three {
+    animation-delay: 0.6s;
+}
+
+.aroma-checkbox:checked ~ .aroma-cloud .wave-four {
+    animation-delay: 0.9s;
+}
+
+.aroma-checkbox:checked ~ .aroma-cloud .wave-five {
+    animation-delay: 1.2s;
+}
+
+@keyframes aromaRise {
+
+    0% {
+        transform: translateY(25px) scale(0.7) rotate(10deg);
+        opacity: 0;
+    }
+
+    40% {
+        opacity: 0.75;
+    }
+
+    100% {
+        transform: translateY(-65px) scale(1.1) rotate(-10deg);
+        opacity: 0;
+    }
+
+}
+
+
+/* =========================================
+   LEAF PULSE
+========================================= */
+
+@keyframes leafPulse {
+
+    0%, 100% {
+        box-shadow: 0 0 0 0 rgba(167, 127, 96, 0.15);
+    }
+
+    50% {
+        box-shadow: 0 0 0 12px rgba(167, 127, 96, 0);
+    }
+
+}
+
+
+/* =========================================
+   BOTTOM TEXT
+========================================= */
+
+.bottom-text {
+    position: absolute;
+    bottom: 35px;
+
+    display: flex;
+    gap: 12px;
+    align-items: center;
+
+    color: #A77F60;
+
+    font-size: 10px;
+    letter-spacing: 2px;
+    font-weight: 600;
+
+    animation: taglineReveal 2s ease 2s both;
+}
+
+.bottom-dot {
+    color: #CCD67F;
+}
+
+
+/* =========================================
+   ENTER LINK
+========================================= */
+
+.enter-link {
+    position: absolute;
+    right: 35px;
+    bottom: 30px;
+
+    color: #8A5F41;
+    font-size: 12px;
+    font-weight: 600;
+
+    text-decoration: none;
+
+    opacity: 0.7;
+    transition: 0.3s;
+}
+
+.enter-link i {
+    margin-left: 6px;
+    transition: 0.3s;
+}
+
+.enter-link:hover {
+    opacity: 1;
+}
+
+.enter-link:hover i {
+    transform: translateX(5px);
+}
+
+
+/* =========================================
+   MAIN ANIMATIONS
+========================================= */
+
+@keyframes screenReveal {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes brandReveal {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes leafEntrance {
+    0% {
+        opacity: 0;
+        transform: translateY(-100px) rotate(-180deg) scale(0.3);
+    }
+
+    70% {
+        opacity: 1;
+        transform: translateY(10px) rotate(20deg) scale(1.1);
+    }
+
+    100% {
+        opacity: 1;
+        transform: translateY(0) rotate(0deg) scale(1);
+    }
+}
+
+@keyframes textReveal {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+        letter-spacing: 8px;
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+        letter-spacing: -2px;
+    }
+}
+
+@keyframes taglineReveal {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* =========================================
+   RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 600px) {
+
+    .brand-logo {
+        gap: 8px;
+    }
+
+    .logo-leaf {
+        font-size: 35px;
+        width: 45px;
+        height: 45px;
+    }
+
+    .brand-logo h1 {
+        font-size: 39px;
+        letter-spacing: -1px;
+    }
+
+    .tagline {
+        font-size: 16px;
+    }
+
+    .bottom-text {
+        font-size: 8px;
+        letter-spacing: 1px;
+        bottom: 25px;
+    }
+
+    .enter-link {
+        right: 50%;
+        transform: translateX(50%);
+        bottom: 65px;
+        white-space: nowrap;
+    }
+
+    .aroma-interaction {
+        margin-top: 35px;
+    }
+
+}
+
+
+/* =========================================
+   REDUCED MOTION ACCESSIBILITY
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+    }
+
+}

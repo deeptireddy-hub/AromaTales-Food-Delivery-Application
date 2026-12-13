@@ -1,0 +1,752 @@
+
+/* ==============================
+   GLOBAL STYLES
+================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'DM Sans', sans-serif;
+    background-color: #FAF7F0;
+    color: #49382C;
+}
+
+
+/* ==============================
+   NAVIGATION BAR
+================================= */
+
+.navbar {
+    width: 100%;
+    min-height: 85px;
+    padding: 0 8%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background-color: #FFFDF8;
+    box-shadow: 0 3px 15px rgba(80, 55, 35, 0.06);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.logo {
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-family: 'Playfair Display', serif;
+    font-size: 27px;
+    font-weight: 700;
+    color: #8A5F41;
+}
+
+.logo i {
+    color: #A77F60;
+    font-size: 25px;
+}
+
+.logo-highlight {
+    color: #A77F60;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 35px;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: #59483B;
+    font-size: 15px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+    color: #A77F60;
+}
+
+.nav-links a i {
+    margin-right: 5px;
+}
+
+
+/* ==============================
+   HERO SECTION
+================================= */
+
+.hero {
+    min-height: 350px;
+    padding: 65px 10%;
+    background: linear-gradient(
+        110deg,
+        #E9D4B9,
+        #F3E4C9,
+        #E4E8C8
+    );
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    overflow: hidden;
+}
+
+.hero-content {
+    max-width: 650px;
+}
+
+.hero-subtitle,
+.section-subtitle {
+    color: #8A5F41;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    margin-bottom: 15px;
+}
+
+.hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 52px;
+    line-height: 1.2;
+    color: #49382C;
+}
+
+.hero h1 span {
+    color: #A77F60;
+}
+
+.hero-description {
+    margin-top: 18px;
+    max-width: 500px;
+    line-height: 1.8;
+    font-size: 15px;
+    color: #715D4D;
+}
+
+.explore-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 25px;
+    padding: 14px 25px;
+    background-color: #8A5F41;
+    color: white;
+    text-decoration: none;
+    border-radius: 30px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.explore-btn:hover {
+    background-color: #6D4831;
+    transform: translateY(-3px);
+}
+
+
+/* Hero Food Image */
+
+.hero-visual {
+    position: relative;
+    width: 430px;
+    height: 340px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.hero-food {
+    width: 340px;
+    height: 300px;
+    object-fit: cover;
+    border-radius: 48% 52% 45% 55%;
+    box-shadow: 0 18px 40px rgba(73, 56, 44, 0.15);
+    position: relative;
+    z-index: 2;
+}
+
+/* Aroma Waves */
+
+.aroma-waves {
+    position: absolute;
+    top: -5px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    z-index: 3;
+}
+
+.aroma {
+    width: 18px;
+    height: 75px;
+    border-left: 3px solid rgba(138, 95, 65, 0.45);
+    border-radius: 50%;
+    filter: blur(1px);
+    animation: aromaFloat 3s ease-in-out infinite;
+    opacity: 0;
+}
+
+.aroma-one {
+    transform: rotate(15deg);
+    animation-delay: 0s;
+}
+
+.aroma-two {
+    height: 95px;
+    transform: rotate(-12deg);
+    animation-delay: 0.7s;
+}
+
+.aroma-three {
+    height: 65px;
+    transform: rotate(12deg);
+    animation-delay: 1.4s;
+}
+
+.aroma-four {
+    height: 80px;
+    transform: rotate(-15deg);
+    animation-delay: 2.1s;
+}
+
+/* Floating Aroma Animation */
+
+@keyframes aromaFloat {
+
+    0% {
+        transform: translateY(35px) scale(0.7) rotate(10deg);
+        opacity: 0;
+    }
+
+    35% {
+        opacity: 0.8;
+    }
+
+    70% {
+        opacity: 0.4;
+    }
+
+    100% {
+        transform: translateY(-55px) scale(1.2) rotate(-10deg);
+        opacity: 0;
+    }
+
+}
+
+/* Responsive */
+
+@media (max-width: 650px) {
+    .hero-visual {
+        width: 100%;
+        height: 250px;
+    }
+
+    .hero-food {
+        width: 250px;
+        height: 220px;
+    }
+}
+
+
+
+/* ==============================
+   RESTAURANT SECTION
+================================= */
+
+.restaurant-section {
+    padding: 65px 8%;
+}
+
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 35px;
+}
+
+.section-heading h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 34px;
+    color: #49382C;
+}
+
+.section-description {
+    margin-top: 10px;
+    color: #806D5D;
+    font-size: 14px;
+}
+
+.restaurant-count {
+    font-size: 13px;
+    color: #8A5F41;
+    font-weight: 600;
+}
+
+
+/* ==============================
+   RESTAURANT GRID
+================================= */
+
+.restaurant-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+}
+
+
+/* ==============================
+   RESTAURANT CARD
+================================= */
+
+.restaurant-card {
+    background-color: #FFFDF8;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 5px 18px rgba(80, 55, 35, 0.07);
+    transition: 0.35s ease;
+    cursor: pointer;
+}
+
+.restaurant-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 28px rgba(80, 55, 35, 0.15);
+}
+
+.restaurant-image {
+    height: 210px;
+    position: relative;
+    overflow: hidden;
+}
+
+.restaurant-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.restaurant-card:hover .restaurant-image img {
+    transform: scale(1.07);
+}
+
+.offer-tag {
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    background-color: #CCD67F;
+    color: #49382C;
+    padding: 7px 12px;
+    font-size: 11px;
+    font-weight: 700;
+    border-radius: 20px;
+}
+
+
+/* ==============================
+   RESTAURANT INFORMATION
+================================= */
+
+.restaurant-info {
+    padding: 20px;
+}
+
+.restaurant-title {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+}
+
+.restaurant-title h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    color: #49382C;
+}
+
+.rating {
+    background-color: #CCD67F;
+    color: #35401D;
+    padding: 6px 9px;
+    border-radius: 7px;
+    font-size: 12px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.rating i {
+    margin-right: 3px;
+}
+
+.cuisine {
+    color: #887665;
+    font-size: 13px;
+    margin-top: 10px;
+}
+
+.restaurant-details {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    margin-top: 18px;
+    padding-top: 15px;
+    border-top: 1px solid #EEE5D9;
+    font-size: 12px;
+    color: #715D4D;
+}
+
+.restaurant-details span {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.restaurant-details i {
+    color: #A77F60;
+}
+
+
+/* ==============================
+   FOOTER
+================================= */
+
+.footer {
+    background-color: #49382C;
+    color: #F3E4C9;
+    text-align: center;
+    padding: 35px 20px;
+}
+
+.footer h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 26px;
+}
+
+.footer p {
+    margin-top: 8px;
+    font-size: 13px;
+}
+
+.copyright {
+    opacity: 0.7;
+    margin-top: 20px !important;
+}
+
+
+/* ==============================
+   RESPONSIVE DESIGN
+================================= */
+
+@media (max-width: 1000px) {
+
+    .restaurant-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .navbar {
+        padding: 0 5%;
+    }
+
+    .nav-links {
+        gap: 20px;
+    }
+
+}
+
+@media (max-width: 650px) {
+
+    .navbar {
+        flex-direction: column;
+        padding: 18px 15px;
+        gap: 18px;
+    }
+
+    .nav-links {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 16px;
+    }
+
+    .nav-links a {
+        font-size: 13px;
+    }
+
+    .hero {
+        padding: 50px 7%;
+        min-height: 320px;
+    }
+
+    .hero h1 {
+        font-size: 37px;
+    }
+
+    .hero-decoration {
+        display: none;
+    }
+
+    .section-heading {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 15px;
+    }
+
+    .section-heading h2 {
+        font-size: 29px;
+    }
+
+    .restaurant-section {
+        padding: 45px 6%;
+    }
+
+    .restaurant-container {
+        grid-template-columns: 1fr;
+        gap: 25px;
+    }
+
+}
+
+/* ======================================
+   AROMATALES - FOOD CATEGORIES
+====================================== */
+
+.categories-section {
+    width: 100%;
+    padding: 75px 7%;
+    background-color: #FAF7F0;
+}
+
+
+/* SECTION HEADING */
+
+.categories-heading {
+    text-align: center;
+    margin-bottom: 45px;
+}
+
+.section-subtitle {
+    color: #A77F60;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 3px;
+    margin-bottom: 12px;
+}
+
+.categories-heading h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(28px, 4vw, 40px);
+    color: #49382C;
+    font-weight: 600;
+}
+
+.categories-heading h2 span {
+    color: #8A5F41;
+    font-style: italic;
+}
+
+.categories-description {
+    color: #927B68;
+    font-size: 14px;
+    margin-top: 12px;
+}
+
+
+/* CATEGORY GRID */
+
+.categories-container {
+    display: grid;
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+    gap: 22px;
+    max-width: 1400px;
+    margin: auto;
+}
+
+
+/* CATEGORY CARD */
+
+.category-card {
+    text-decoration: none;
+    text-align: center;
+    color: #49382C;
+    min-width: 0;
+    transition: transform 0.35s ease;
+}
+
+.category-card:hover {
+    transform: translateY(-9px);
+}
+
+
+/* CIRCULAR IMAGE */
+
+.category-image {
+    width: 100%;
+    max-width: 125px;
+    aspect-ratio: 1;
+    margin: auto;
+    padding: 6px;
+
+    border-radius: 50%;
+
+    background: linear-gradient(
+        135deg,
+        #E9D5B9,
+        #CCD67F
+    );
+
+    transition: all 0.4s ease;
+}
+
+.category-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+    display: block;
+    transition: transform 0.5s ease;
+}
+
+.category-card:hover .category-image {
+    background: #8A5F41;
+    box-shadow: 0 10px 25px rgba(138, 95, 65, 0.18);
+}
+
+.category-card:hover .category-image img {
+    transform: scale(1.08);
+}
+
+
+/* CATEGORY TEXT */
+
+.category-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 16px;
+    margin-top: 15px;
+    font-weight: 600;
+}
+
+.category-card p {
+    font-size: 11px;
+    color: #A77F60;
+    margin-top: 5px;
+}
+
+
+/* ======================================
+   RESPONSIVE DESIGN
+====================================== */
+
+@media (max-width: 1100px) {
+
+    .categories-container {
+        grid-template-columns: repeat(4, 1fr);
+        row-gap: 35px;
+    }
+
+}
+
+@media (max-width: 600px) {
+
+    .categories-section {
+        padding: 55px 5%;
+    }
+
+    .categories-container {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 30px 15px;
+    }
+
+    .category-image {
+        max-width: 115px;
+    }
+
+    .categories-heading {
+        margin-bottom: 35px;
+    }
+
+}
+
+.hero-search {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    width: 100%;
+    max-width: 480px;
+
+    margin-top: 22px;
+    padding: 8px 9px 8px 18px;
+
+    background: #FFFDF9;
+    border: 1px solid #E5D6C4;
+    border-radius: 40px;
+
+    box-shadow: 0 5px 15px rgba(73, 56, 44, 0.08);
+}
+
+.hero-search i {
+    color: #A77F60;
+}
+
+.hero-search input {
+    flex: 1;
+    min-width: 0;
+    border: none;
+    outline: none;
+    background: transparent;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+}
+
+.hero-search button {
+    border: none;
+    border-radius: 30px;
+    padding: 12px 22px;
+    background: #8A5F41;
+    color: white;
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+@media (max-width: 600px) {
+    .hero-search {
+        max-width: 100%;
+    }
+}
+/* CART NAVBAR BADGE */
+
+.navbar .nav-links a.navbar-cart {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    text-decoration: none;
+}
+
+.navbar .nav-links a.navbar-cart .cart-count {
+    min-width: 20px;
+    height: 20px;
+    padding: 0 5px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background-color: #CCD67F;
+    color: #49382C;
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 20px;
+}

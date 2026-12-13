@@ -1,0 +1,11 @@
+/build/
+
+/.settings/
+.metadata/
+Servers/
+target/
+*.class
+
+# Sensitive configuration
+.env
+.env.*

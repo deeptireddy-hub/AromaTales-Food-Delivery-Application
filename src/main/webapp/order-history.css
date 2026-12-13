@@ -1,0 +1,484 @@
+
+/* ==============================
+   AromaTales - Order History
+   ============================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'DM Sans', sans-serif;
+    background: #FAF7F0;
+    color: #49382C;
+    min-height: 100vh;
+}
+
+/* Navbar */
+
+.navbar {
+    width: 100%;
+    min-height: 78px;
+    padding: 0 8%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: rgba(250, 247, 240, 0.96);
+    border-bottom: 1px solid rgba(138, 95, 65, 0.15);
+    position: relative;
+    z-index: 10;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    color: #8A5F41;
+    font-family: 'Playfair Display', serif;
+    font-size: 27px;
+    font-weight: 700;
+}
+
+.logo i {
+    font-size: 24px;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 35px;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: #49382C;
+    font-size: 14px;
+    font-weight: 600;
+    transition: color 0.3s ease;
+}
+
+.nav-links a:hover {
+    color: #A77F60;
+}
+
+/* Main Container */
+
+.orders-container {
+    width: 84%;
+    max-width: 1150px;
+    margin: 55px auto 75px;
+    min-height: 65vh;
+    position: relative;
+    z-index: 1;
+}
+
+/* Page Heading */
+
+.page-heading {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.eyebrow {
+    color: #A77F60;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 3px;
+}
+
+.page-heading h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 42px;
+    color: #49382C;
+    margin: 12px 0;
+}
+
+.page-heading p {
+    color: #897767;
+    font-size: 15px;
+}
+
+/* Orders List */
+
+.orders-list {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+
+/* Order Card */
+
+.order-card {
+    background: #fffdf9;
+    border: 1px solid #eadfce;
+    border-radius: 18px;
+    padding: 25px 28px;
+    box-shadow: 0 7px 25px rgba(73, 56, 44, 0.06);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.order-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 30px rgba(73, 56, 44, 0.10);
+}
+
+/* Order Header */
+
+.order-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    padding-bottom: 20px;
+    border-bottom: 1px solid #eee4d8;
+}
+
+.order-label,
+.payment-label {
+    color: #A77F60;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+}
+
+.order-info h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 23px;
+    margin: 5px 0;
+}
+
+.order-date {
+    color: #8c7b6d;
+    font-size: 13px;
+}
+
+.order-date i {
+    margin-right: 6px;
+}
+
+/* Status Badge */
+
+.status-badge {
+    padding: 8px 15px;
+    border-radius: 30px;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: capitalize;
+}
+
+.status-delivered {
+    background: #e8f3df;
+    color: #527a36;
+}
+
+.status-placed,
+.status-confirmed {
+    background: #fff1d8;
+    color: #a36a18;
+}
+
+.status-preparing {
+    background: #f8e9d9;
+    color: #a05c2b;
+}
+
+.status-out-for-delivery {
+    background: #e5eff8;
+    color: #426b91;
+}
+
+.status-cancelled {
+    background: #f9e3df;
+    color: #b34c3c;
+}
+
+/* Ordered Items */
+
+.order-items {
+    padding: 10px 0;
+}
+
+.ordered-item {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    padding: 15px 0;
+    border-bottom: 1px solid #f0e9df;
+}
+
+.ordered-item:last-child {
+    border-bottom: none;
+}
+
+.food-image {
+    width: 85px;
+    height: 85px;
+    flex-shrink: 0;
+    overflow: hidden;
+    border-radius: 12px;
+    background: #f3e4c9;
+}
+
+.food-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.food-details {
+    flex: 1;
+}
+
+.food-details h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 17px;
+    margin-bottom: 7px;
+    color: #49382C;
+}
+
+.food-details p {
+    color: #8b7b6c;
+    font-size: 12px;
+    margin-top: 4px;
+}
+
+.food-details strong {
+    color: #49382C;
+}
+
+.item-total {
+    text-align: right;
+    min-width: 100px;
+}
+
+.item-total span {
+    display: block;
+    color: #9b8878;
+    font-size: 11px;
+    margin-bottom: 6px;
+}
+
+.item-total strong {
+    color: #8A5F41;
+    font-size: 15px;
+}
+
+/* Payment Details */
+
+.payment-details {
+    display: flex;
+    gap: 60px;
+    padding: 20px 0;
+    border-top: 1px solid #eee4d8;
+    border-bottom: 1px solid #eee4d8;
+}
+
+.payment-info p {
+    margin-top: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    color: #49382C;
+    text-transform: capitalize;
+}
+
+.payment-info p i {
+    color: #A77F60;
+    margin-right: 7px;
+}
+
+/* Order Footer */
+
+.order-card-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 20px;
+}
+
+.total-section span {
+    font-size: 12px;
+    color: #927e6e;
+}
+
+.total-section h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 25px;
+    color: #8A5F41;
+    margin-top: 4px;
+}
+
+/* View Details Button */
+
+.details-btn,
+.browse-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    padding: 12px 20px;
+    background: #8A5F41;
+    color: white;
+    text-decoration: none;
+    border-radius: 9px;
+    font-size: 13px;
+    font-weight: 600;
+    transition: background 0.3s ease;
+}
+
+.details-btn:hover,
+.browse-btn:hover {
+    background: #6f4932;
+}
+
+/* Empty Orders */
+
+.empty-orders {
+    text-align: center;
+    background: #fffdf9;
+    border: 1px solid #eadfce;
+    border-radius: 18px;
+    padding: 65px 20px;
+    box-shadow: 0 7px 25px rgba(73, 56, 44, 0.05);
+}
+
+.empty-icon {
+    width: 90px;
+    height: 90px;
+    margin: 0 auto 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #f3e4c9;
+    color: #8A5F41;
+    border-radius: 50%;
+    font-size: 35px;
+}
+
+.empty-orders h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 27px;
+    margin-bottom: 10px;
+}
+
+.empty-orders p {
+    color: #8b7b6c;
+    font-size: 14px;
+    margin-bottom: 25px;
+    line-height: 1.7;
+}
+
+/* Error Message */
+
+.error-message {
+    background: #f9e3df;
+    color: #a53f32;
+    border: 1px solid #edc6bd;
+    padding: 14px 18px;
+    border-radius: 10px;
+    margin-bottom: 25px;
+    font-size: 14px;
+}
+
+.error-message i {
+    margin-right: 8px;
+}
+
+.no-items {
+    color: #927e6e;
+    font-size: 13px;
+    padding: 15px 0;
+}
+
+/* Footer */
+
+footer {
+    text-align: center;
+    padding: 22px;
+    background: rgba(243, 228, 201, 0.55);
+    color: #806B58;
+    font-size: 13px;
+}
+
+
+/* Responsive Design */
+
+@media (max-width: 768px) {
+
+    .navbar {
+        padding: 15px 5%;
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .nav-links {
+        gap: 22px;
+    }
+
+    .orders-container {
+        width: 92%;
+        margin: 35px auto 50px;
+    }
+
+    .page-heading h1 {
+        font-size: 33px;
+    }
+
+    .order-card {
+        padding: 18px;
+    }
+
+    .payment-details {
+        gap: 25px;
+        flex-wrap: wrap;
+    }
+}
+
+@media (max-width: 480px) {
+
+    .logo {
+        font-size: 23px;
+    }
+
+    .nav-links {
+        gap: 15px;
+    }
+
+    .nav-links a {
+        font-size: 12px;
+    }
+
+    .ordered-item {
+        gap: 10px;
+        flex-wrap: wrap;
+    }
+
+    .food-image {
+        width: 68px;
+        height: 68px;
+    }
+
+    .food-details h3 {
+        font-size: 14px;
+    }
+
+    .item-total {
+        width: 100%;
+        text-align: right;
+    }
+
+    .order-card-footer {
+        gap: 15px;
+        flex-wrap: wrap;
+    }
+
+    .details-btn {
+        padding: 10px 14px;
+        font-size: 12px;
+    }
+
+    .payment-details {
+        gap: 18px;
+    }
+}
